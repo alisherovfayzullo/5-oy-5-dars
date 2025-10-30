@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --primary: #0f1724;
+  --white: #fff;
+}
+body {
+  padding: 170px 0 0 0;
+  background-color: var(--primary);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+}
+h1 {
+  text-align: center;
+  font-size: 40px;
+}
+form {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+input {
+  border-radius: 6px;
+  padding: 12px 15px;
+}
+.input {
+  outline: 1px solid var(--primary);
+  border: 0;
+  font-size: 18px;
+  width: 100%;
+  max-width: 400px;
+}
+.input:focus {
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn {
+  border: 0;
+  padding: 12px 15px;
+  font-size: 18px;
+  border-radius: 12px;
+  color: var(--white);
+  background: #2563eb;
+  cursor: pointer;
+}
+
+.btn:hover {
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.6);
+}
+
+.todos {
+  counter-reset: number;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+  margin-right: 70px;
+  gap: 1rem;
+}
+
+.todos li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 15px;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 100%;
+  border: 1px solid white;
+}
+.todos li::before {
+  content: counter(number);
+  counter-increment: number;
+}
+.todos li.complated {
+  opacity: 0.3;
+  text-decoration: line-through;
+}
