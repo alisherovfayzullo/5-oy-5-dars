@@ -1,23 +1,26 @@
 import { createUi } from "./update.js";
 
-// HTML ELEMENTS
 const elForm = document.querySelector(".form");
 const elInput = document.querySelector(".input");
-// TODOS ARR
-const todos = JSON.parse(localStorage.getItem("todos")) || [];
-createUi(todos);
-// FORM SUBMIT
+
+createUi();
+
 elForm.addEventListener("submit", (e) => {
   e.preventDefault();
+  const text = elInput.value.trim();
+  if (!text) return;
 
-  if (!elInput.value.trim()) return;
-  const todo = {
-    id: Math.random(),
-    text: elInput.value,
+  const todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+  const newTodo = {
+    id: Date.now(),
+    text,
     isComplited: false,
   };
-  todos.push(todo);
+
+  todos.push(newTodo);
   localStorage.setItem("todos", JSON.stringify(todos));
-  createUi(todos);
+
   elForm.reset();
+  createUi();
 });

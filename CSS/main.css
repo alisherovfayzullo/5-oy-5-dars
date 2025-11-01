@@ -28,11 +28,11 @@ form {
 input {
   border-radius: 6px;
   padding: 12px 15px;
-}
-.input {
+  font-size: 18px;
   outline: 1px solid var(--primary);
   border: 0;
-  font-size: 18px;
+}
+.input {
   width: 100%;
   max-width: 400px;
 }
@@ -69,6 +69,7 @@ input {
 }
 
 .todos li {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -87,4 +88,59 @@ input {
 .todos li.complated {
   opacity: 0.3;
   text-decoration: line-through;
+}
+.todos button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.fa-trash {
+  position: absolute;
+  right: 9%;
+  top: 11px;
+  color: red;
+}
+.fa-trash:hover {
+  transform: scale(1.2);
+}
+.fa-pencil {
+  position: absolute;
+  top: 11px;
+  right: 3%;
+  color: blue;
+}
+.fa-pencil:hover {
+  transform: scale(1.2);
+}
+.overlay {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #00000099;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal-btn {
+  align-self: end;
+}
+button {
+  color: blue;
+  padding: 5px;
+  border: 0;
+  font-size: 18px;
+}
+.hidden {
+  display: none;
 }
